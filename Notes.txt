@@ -1,0 +1,171 @@
+					1
+★ What is GSAP?
+GSAP (GreenSock Animation Platform) is a JavaScript library that helps you create smooth, fast, and powerful animations
+ on websites using simple code.
+
+First make a folder then open it in VS code and make three files of html , css and javascript init. Also connect gsap in html file
+as you have to take the gsap's cdn from google.
+
+★ In GSAP we have two things "to" and "from".
+In "to" element starts from its initial position and goes to its final told position.
+but "from" is just opposite of it . It starts from final position and goes to the initial position.
+Its syntax is like this :
+
+gsap.to(".box1" , {
+    x:1000,
+    delay:1,
+    duration:2,
+     rotate:360,
+    backgroundColor: "black"
+})
+
+gsap.from(".box2" , {
+    x:500,
+    y:250,
+    rotate:360,
+    backgroundColor: "black",
+    delay:1,
+    duration:2,
+    scale:2 // It means double the size of it we can also give it like 0.5 which means half size and many more.
+})
+Also in example we can see the properties used in it. These are also helpful and should be remembered brah.
+
+★ STAGGER
+Next property stagger hy suppose we have many h1 in our site ya same class ki boht si cheze hain and hm us py koi
+GSAP animation perform krty hain to wo hr h1 ya hr ek same class wly element py apply ho jye ga and animation at the same time
+hr element py perform ho gi we don't want this bahavior so for this stagger comes into play. Hm stagger likh kr kuch seconds 
+da waqfa dy tete hain to hr element py us specific time period ky baad animation apply hoti hy . Like for example :
+gsap.from("h1" , {
+    y:40,
+    duration:1,
+    delay:1,
+    color:"yellow",
+    opacity:0,
+    stagger:0.5
+})
+
+★ Repeat and YoYo
+gsap.to("#box" , {
+    x:1000,
+    duration:1,
+    delay:1,
+    rotate:360,
+    repeat:-1,  // Means repeat kitni bar krani hy animation. I have used -1 which means infinite
+    yoyo:true //Jb element ending position py aa jata hy to dubara initial sy animation start krta hy but yoyo ki value True
+                krny sy final to anitial bhi same animated way ma hi ata hy. 
+})
+
+★ Timeline
+A GSAP timeline is like a playlist for animations — you put animations in order, and GSAP plays them smoothly one after another.
+To do this first we have to store timeline in a variable like :
+var tl = gsap.timeline() then hm apni animations ma gsap ki jaga variable ka name use krty hain like :
+
+var tl = gsap.timeline()
+
+tl.to("#box1" , {
+    x:1000,
+    duration:1,
+    delay:1,
+    rotate:360
+})
+tl.to("#box2" , {
+    x:1000,
+    duration:1,
+    rotate:360
+})
+tl.to("#box3" , {
+    x:1000,
+    duration:1,
+    rotate:360
+})
+
+Advantages of using GSAP Timeline :
+Organizes animations – you control many animations in one place.
+Plays in order – animations run one after another automatically.
+Easy to edit – you can change timing without touching each animation.
+Smooth control – you can pause, restart, or reverse the whole sequence.
+Cleaner code – no messy separate animations everywhere.
+
+					2
+★ Scroll Trigger
+ScrollTrigger in GSAP is a tool that lets you start animations when the user scrolls. It connects your animations to the scroll
+ position, so things animate as you move down the page.
+Basic example of using it is this :
+gsap.from("#page2 #box" , {
+    scale:0,
+    rotate:360,
+    duratation:1,
+    scrollTrigger:"#page2 #box"
+})
+Another example of this is that when we want to start our animation when the screen reaches to a specific height
+then we use specific properties of scroll trigger like for example :
+gsap.from("#page1 #box" , {
+    scale:0,
+    rotate:360,
+    delay:1,
+    duratation:1
+})
+
+gsap.from("#page2 #box" , {
+    scale:0,
+    rotate:360,
+    duratation:1,
+    scrollTrigger:{         // these properties just work with scroll trigger and should be written in object of scrolltrigger.
+        trigger:"#page2 #box",
+        scroller:"body", // GSAP ko batana ke scrolling kahan ho rahi hai.
+                            Agar aapki website normal full-page scroll use kar rahi hai, to scrolling body par hoti hai — isliye:
+        markers:true,
+        start:"top 60%"  // Tells that from where should the animation start.
+    }
+})  
+
+
+
+★ Scrub
+Animation scroll ke saath smoothly chale aur scroll ke saath hi control ho. Means normally to animation start point py aa ky
+direct start ho jati hy but scrub ki value true krny sy smoothly run hoti hy we can also give scrub values like 1,2,5 as it will
+increase the smoothness of the animation.
+
+scrub: true → animation scroll ke sath chipak jati hai.
+Jitna scroll karo utna animation aage badhti hai.
+Scroll peeche karo → animation bhi reverse ho jati hai.
+Example:
+Agar aap scrub use nahi karte, to animation bas start hote hi chalti hai.
+Agar scrub use karte ho, to animation scroll ke speed aur position ke according chalti hai.
+
+★ Pin       // HORIZONTAL SCROLL WALA SYSTEM HY YE USTAD
+pin ka simple matlab:
+Jab tak scroll ho raha ho, kisi element ko ek jagah chipka kar rakhna.
+pin: true → element scroll ke dauran freeze ho jata hai, move nahi karta. For example :
+gsap.to("#page2 h1" , {
+    transform:"translateX(-110%)",
+    scrollTrigger:{
+        trigger:"#page2",
+        scroller:"body",
+        markers:true,
+        start:"top 0%",
+        end:"top -100%",
+        scrub:2,
+        pin:true     
+    }
+})
+
+						3
+★ Guitar Line SVG with GSAP
+SEE FROM VIDEO WAHA PROPER SAMAJH AYE GA 
+
+						4
+★ Custom Cursor
+SEE FROM VIDEO WAHA PROPER SAMAJH AYE GA 
+
+
+
+
+
+
+
+
+
+
+
+
